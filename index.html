@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="milk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nordic Unfold · 北歐再發現</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;800;900&family=IBM+Plex+Serif:ital,wght@0,300;0,400;1,300;1,400&family=Noto+Serif+TC:wght@300;400;500&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F2EDE4;
+  --ink: #1A1A18;
+  --accent: #8A9A7B;
+  --accent-dim: rgba(138,154,123,0.12);
+  --dim: #8A8680;
+  --divider: rgba(26,26,24,0.12);
+  --warm: #E8E2D8;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { font-size: 16px; scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'IBM Plex Serif', Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  padding: 20px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  mix-blend-mode: normal;
+  transition: background 0.4s;
+}
+
+nav.scrolled {
+  background: rgba(242,237,228,0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--divider);
+}
+
+.nav-brand {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+  line-height: 1;
+}
+
+.nav-brand span {
+  display: block;
+  font-weight: 300;
+  font-size: 0.65rem;
+  letter-spacing: 0.22em;
+  color: var(--dim);
+  margin-top: 2px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 40px;
+  list-style: none;
+  align-items: center;
+}
+
+.nav-links a {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--dim);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--ink); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  padding: 0 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-top-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--accent);
+}
+
+.hero-coordinates {
+  position: absolute;
+  top: 100px;
+  right: 48px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: var(--dim);
+  text-align: right;
+  line-height: 2;
+}
+
+.hero-main {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  width: 32px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.hero-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: clamp(5rem, 12vw, 11rem);
+  line-height: 0.88;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin-bottom: 0;
+}
+
+.hero-title-row {
+  display: block;
+  overflow: hidden;
+}
+
+.hero-title-cn {
+  font-family: 'Noto Serif TC', serif;
+  font-weight: 300;
+  font-size: clamp(1.2rem, 2.5vw, 2rem);
+  letter-spacing: 0.4em;
+  color: var(--dim);
+  margin-top: 20px;
+  margin-bottom: 48px;
+}
+
+.hero-bottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: end;
+  padding-top: 48px;
+  border-top: 1px solid var(--divider);
+  margin-top: 0;
+}
+
+.hero-desc {
+  font-family: 'IBM Plex Serif', serif;
+  font-weight: 300;
+  font-size: 1.05rem;
+  line-height: 1.9;
+  color: var(--ink);
+  max-width: 480px;
+}
+
+.hero-desc em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.hero-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.hero-identity-list {
+  list-style: none;
+  text-align: right;
+}
+
+.hero-identity-list li {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--dim);
+  line-height: 2.2;
+}
+
+.hero-identity-list li strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.hero-cta {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 14px 36px;
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+  display: inline-block;
+  transition: background 0.3s;
+}
+
+.hero-cta:hover { background: var(--accent); }
+
+/* ── IDENTITY BAR (STATIC) ── */
+.marquee-bar {
+  background: var(--ink);
+  padding: 18px 48px;
+}
+
+.marquee-track {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.marquee-item {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(242,237,228,0.4);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.marquee-item.accent { color: rgba(242,237,228,0.85); }
+
+.marquee-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+/* ── ABOUT ── */
+.about {
+  padding: 120px 48px;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 80px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.about-label {
+  position: sticky;
+  top: 120px;
+  align-self: start;
+}
+
+.section-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  color: var(--dim);
+  margin-bottom: 8px;
+}
+
+.section-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 2.8rem;
+  text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.section-title-cn {
+  font-family: 'Noto Serif TC', serif;
+  font-weight: 300;
+  font-size: 0.85rem;
+  letter-spacing: 0.3em;
+  color: var(--dim);
+  margin-top: 12px;
+}
+
+.about-content {}
+
+.about-statement {
+  font-family: 'IBM Plex Serif', serif;
+  font-weight: 300;
+  font-size: 1.55rem;
+  line-height: 1.75;
+  color: var(--ink);
+  margin-bottom: 64px;
+  border-left: 2px solid var(--accent);
+  padding-left: 32px;
+}
+
+.about-statement em {
+  font-style: italic;
+}
+
+.about-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 64px;
+}
+
+.fact-block {}
+
+.fact-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.fact-value {
+  font-family: 'IBM Plex Serif', serif;
+  font-weight: 300;
+  font-size: 0.95rem;
+  line-height: 1.85;
+  color: var(--ink);
+}
+
+.about-numbers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--divider);
+  padding-top: 48px;
+}
+
+.number-item {
+  padding-right: 40px;
+  border-right: 1px solid var(--divider);
+}
+
+.number-item:last-child {
+  border-right: none;
+  padding-right: 0;
+  padding-left: 40px;
+}
+
+.number-item:nth-child(2) {
+  padding: 0 40px;
+}
+
+.number-big {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 4rem;
+  line-height: 1;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+}
+
+.number-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-top: 8px;
+}
+
+/* ── INSIGHT ── */
+.insight {
+  background: var(--ink);
+  padding: 120px 48px;
+}
+
+.insight-inner {
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.insight-header {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 80px;
+  margin-bottom: 72px;
+}
+
+.insight-label .section-title { color: var(--bg); }
+.insight-label .section-num { color: rgba(242,237,228,0.3); }
+.insight-label .section-title-cn { color: rgba(242,237,228,0.4); }
+
+.insight-intro {
+  font-family: 'IBM Plex Serif', serif;
+  font-weight: 300;
+  font-size: 1.1rem;
+  line-height: 1.9;
+  color: rgba(242,237,228,0.7);
+  align-self: end;
+  max-width: 560px;
+}
+
+.insight-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgba(242,237,228,0.08);
+}
+
+.insight-card {
+  background: var(--ink);
+  padding: 40px;
+  transition: background 0.3s;
+  cursor: default;
+}
+
+.insight-card:hover {
+  background: rgba(61,107,94,0.15);
+}
+
+.insight-card-date {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  color: rgba(242,237,228,0.3);
+  margin-bottom: 20px;
+}
+
+.insight-card-title {
+  font-family: 'Noto Serif TC', serif;
+  font-weight: 400;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: rgba(242,237,228,0.9);
+  margin-bottom: 16px;
+}
+
+.insight-card-body {
+  font-family: 'IBM Plex Serif', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 0.85rem;
+  line-height: 1.8;
+  color: rgba(242,237,228,0.5);
+}
+
+.insight-card-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.insight-card-tag::before {
+  content: '';
+  width: 16px;
+  height: 1px;
+  background: var(--accent);
+}
+
+/* ── WORK ── */
+.work {
+  padding: 120px 48px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.work-header {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 80px;
+  margin-bottom: 72px;
+}
+
+.work-filter {
+  display: flex;
+  gap: 0;
+  align-self: end;
+  border: 1px solid var(--divider);
+  width: fit-content;
+}
+
+.filter-btn {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 10px 20px;
+  border: none;
+  background: transparent;
+  color: var(--dim);
+  cursor: pointer;
+  border-right: 1px solid var(--divider);
+  transition: all 0.2s;
+}
+
+.filter-btn:last-child { border-right: none; }
+.filter-btn.active, .filter-btn:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.work-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.work-item {
+  display: grid;
+  grid-template-columns: 120px 1fr 160px;
+  gap: 40px;
+  align-items: start;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--divider);
+  cursor: pointer;
+  transition: all 0.25s;
+  text-decoration: none;
+  color: inherit;
+}
+
+.work-item:first-child { border-top: 1px solid var(--divider); }
+
+.work-item:hover { padding-left: 16px; }
+.work-item:hover .work-item-title { color: var(--accent); }
+
+.work-item-date {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: var(--dim);
+  padding-top: 4px;
+}
+
+.work-item-content {}
+
+.work-item-title {
+  font-family: 'Noto Serif TC', serif;
+  font-weight: 400;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--ink);
+  margin-bottom: 8px;
+  transition: color 0.25s;
+}
+
+.work-item-excerpt {
+  font-family: 'IBM Plex Serif', serif;
+  font-weight: 300;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: var(--dim);
+}
+
+.work-item-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding-top: 4px;
+  text-align: right;
+}
+
+/* ── CONTACT ── */
+.contact {
+  background: var(--warm);
+  padding: 120px 48px;
+}
+
+.contact-inner {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 120px;
+  align-items: center;
+}
+
+.contact-headline {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin-bottom: 32px;
+}
+
+.contact-headline em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.contact-body {
+  font-family: 'IBM Plex Serif', serif;
+  font-weight: 300;
+  font-size: 1rem;
+  line-height: 1.9;
+  color: var(--dim);
+}
+
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.contact-link {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 24px;
+  align-items: center;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--divider);
+  text-decoration: none;
+  color: var(--ink);
+  transition: all 0.25s;
+}
+
+.contact-link:first-child { border-top: 1px solid var(--divider); }
+.contact-link:hover { padding-left: 12px; }
+
+.contact-link-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.contact-link-value {
+  font-family: 'IBM Plex Serif', serif;
+  font-weight: 300;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--ink);
+  padding: 40px 48px;
+}
+
+.footer-inner {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.footer-brand {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(242,237,228,0.5);
+}
+
+.footer-copy {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  color: rgba(242,237,228,0.25);
+  text-align: center;
+}
+
+.footer-links {
+  display: flex;
+  gap: 24px;
+  justify-content: flex-end;
+}
+
+.footer-links a {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(242,237,228,0.3);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-links a:hover { color: rgba(242,237,228,0.8); }
+
+/* ── THEME SWITCHER (MOCKUP TOOL) ── */
+.theme-switcher {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.theme-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: 4px;
+}
+
+.theme-btn {
+  width: 32px;
+  height: 32px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.theme-btn.active { border-color: var(--ink); }
+.theme-btn[data-theme="warm-white"] { background: #F7F4EF; }
+.theme-btn[data-theme="milk"] { background: #F2EDE4; }
+.theme-btn[data-theme="sage"] { background: #C8D5C0; }
+
+/* ── NEWSLETTER ── */
+.newsletter {
+  background: var(--ink);
+  padding: 100px 48px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.newsletter-inner {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 100px;
+  align-items: center;
+}
+
+.newsletter-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  text-transform: uppercase;
+  line-height: 0.88;
+  color: var(--bg);
+  margin-bottom: 24px;
+  letter-spacing: -0.01em;
+}
+
+.newsletter-desc {
+  font-family: 'IBM Plex Serif', serif;
+  font-weight: 300;
+  font-size: 0.95rem;
+  line-height: 1.9;
+  color: rgba(242,237,228,0.55);
+  max-width: 400px;
+}
+
+.newsletter-input-group {
+  display: flex;
+  gap: 0;
+  margin-bottom: 14px;
+}
+
+.newsletter-input {
+  flex: 1;
+  padding: 16px 20px;
+  background: rgba(242,237,228,0.06);
+  border: 1px solid rgba(242,237,228,0.15);
+  border-right: none;
+  color: var(--bg);
+  font-family: 'IBM Plex Serif', serif;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.newsletter-input::placeholder {
+  color: rgba(242,237,228,0.25);
+}
+
+.newsletter-input:focus {
+  border-color: var(--accent);
+}
+
+.newsletter-btn {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 16px 32px;
+  background: var(--accent);
+  color: var(--bg);
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  white-space: nowrap;
+}
+
+.newsletter-btn:hover { opacity: 0.85; }
+
+.newsletter-note {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  color: rgba(242,237,228,0.25);
+}
+
+/* ── ANIMATIONS ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 900px) {
+  nav { padding: 20px 24px; }
+  .hero { padding: 0 24px 60px; }
+  .hero-title { font-size: 4rem; }
+  .hero-bottom { grid-template-columns: 1fr; }
+  .hero-meta { align-items: flex-start; }
+  .hero-identity-list { text-align: left; }
+  .about { grid-template-columns: 1fr; padding: 80px 24px; }
+  .about-label { position: static; }
+  .about-facts { grid-template-columns: 1fr; }
+  .about-numbers { grid-template-columns: 1fr; gap: 32px; }
+  .number-item { border-right: none; padding: 0 0 32px; border-bottom: 1px solid var(--divider); }
+  .insight { padding: 80px 24px; }
+  .insight-header { grid-template-columns: 1fr; }
+  .insight-grid { grid-template-columns: 1fr; }
+  .work { padding: 80px 24px; }
+  .work-header { grid-template-columns: 1fr; }
+  .work-item { grid-template-columns: 1fr; gap: 8px; }
+  .work-item-tag { text-align: left; }
+  .contact { padding: 80px 24px; }
+  .contact-inner { grid-template-columns: 1fr; gap: 60px; }
+  footer { padding: 32px 24px; }
+  .footer-inner { grid-template-columns: 1fr; gap: 16px; text-align: center; }
+  .footer-links { justify-content: center; }
+  .theme-switcher { bottom: 16px; right: 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-brand">
+    Nordic Unfold
+    <span>北歐再發現 · 巫祈麟</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">關於</a></li>
+    <li><a href="#insight">觀察</a></li>
+    <li><a href="#work">報導</a></li>
+    <li><a href="#contact">聯繫</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-top-line"></div>
+
+  <div class="hero-coordinates">
+    60°10′N 24°56′E<br>
+    Helsinki, Finland<br>
+    ——<br>
+    CNA · NCAAF
+  </div>
+
+  <div class="hero-main">
+    <div class="hero-eyebrow">Taiwan · Nordic · Dispatch</div>
+
+    <h1 class="hero-title">
+      <span class="hero-title-row">NORDIC</span>
+      <span class="hero-title-row">UNFOLD</span>
+    </h1>
+    <div class="hero-title-cn">北歐再發現</div>
+
+    <div class="hero-bottom">
+      <p class="hero-desc">
+        駐赫爾辛基。<br>
+        報導北歐，也在<em>翻譯兩個世界的語言</em>——新聞、策展、影像、對話。<br>
+        不只傳遞事件，而是讓兩個世界彼此看見。
+      </p>
+      <div class="hero-meta">
+        <ul class="hero-identity-list">
+          <li><strong>CNA</strong> · 中央通訊社 北歐特派</li>
+          <li><strong>NCAAF</strong> · 國藝會 藝文特派</li>
+          <li><strong>策展</strong> · 威尼斯雙年展 · 台灣設計博覽會</li>
+          <li><strong>紀錄片</strong> · 文化外交 · 新創生態</li>
+        </ul>
+        <a href="#contact" class="hero-cta">合作邀約</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IDENTITY BAR -->
+<div class="marquee-bar">
+  <div class="marquee-track">
+    <span class="marquee-item accent"><span class="marquee-dot"></span>北歐安全戰略</span>
+    <span class="marquee-item accent"><span class="marquee-dot"></span>文化外交</span>
+    <span class="marquee-item accent"><span class="marquee-dot"></span>新創生態</span>
+    <span class="marquee-item accent"><span class="marquee-dot"></span>永續轉型</span>
+    <span class="marquee-item accent"><span class="marquee-dot"></span>小國如何在大國博弈中找到位置</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-label reveal">
+    <div class="section-num">01</div>
+    <div class="section-title">ABOUT</div>
+    <div class="section-title-cn">關於</div>
+  </div>
+  <div class="about-content">
+    <p class="about-statement reveal">
+      從台北的策展白盒子，到赫爾辛基的採訪現場——二十年跨領域實踐的核心問題始終是：<em>一個地方的故事，如何讓另一個地方的人真正理解？</em>
+    </p>
+    <div class="about-facts reveal">
+      <div class="fact-block">
+        <div class="fact-label">現在</div>
+        <div class="fact-value">中央通訊社駐赫爾辛基特派員，負責北歐、波羅的海、俄羅斯周邊的文字、攝影與影音報導。國家文化藝術基金會藝文特派。</div>
+      </div>
+      <div class="fact-block">
+        <div class="fact-label">背景</div>
+        <div class="fact-value">策展（台灣設計博覽會未來館、威尼斯雙年展台灣館）、劇場、專業廚師、攝影，以及超過二十年的報導與寫作。</div>
+      </div>
+      <div class="fact-block">
+        <div class="fact-label">關注</div>
+        <div class="fact-value">北歐安全戰略、新創生態、文化外交、永續轉型——以及小國如何在大國博弈中找到自己的位置。</div>
+      </div>
+    </div>
+    <div class="about-numbers reveal">
+      <div class="number-item">
+        <div class="number-big">20+</div>
+        <div class="number-label">年跨領域實踐</div>
+      </div>
+      <div class="number-item">
+        <div class="number-big">5</div>
+        <div class="number-label">北歐國家採訪足跡</div>
+      </div>
+      <div class="number-item">
+        <div class="number-big">200+</div>
+        <div class="number-label">篇北歐深度報導</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSIGHT -->
+<section class="insight" id="insight">
+  <div class="insight-inner">
+    <div class="insight-header">
+      <div class="insight-label reveal">
+        <div class="section-num" style="color:rgba(242,237,228,0.3)">02</div>
+        <div class="section-title" style="color:var(--bg)">INSIGHT</div>
+        <div class="section-title-cn" style="color:rgba(242,237,228,0.4)">觀察</div>
+      </div>
+      <p class="insight-intro reveal">
+        報導之後留下的東西。不是結論，是觀察——記者視角之外的思考，關於北歐如何運作，以及台灣可以從中看見什麼。
+      </p>
+    </div>
+    <div class="insight-grid reveal">
+      <div class="insight-card">
+        <div class="insight-card-date">2026.03</div>
+        <div class="insight-card-title">芬蘭人的沉默不是冷漠，是另一種信任的語言</div>
+        <div class="insight-card-body">在 Hanalys 論壇採訪三天後，我意識到北歐人在公開場合的克制，與台灣人習慣的熱絡截然不同——但背後的邏輯其實更接近。</div>
+        <div class="insight-card-tag">文化觀察</div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-card-date">2026.02</div>
+        <div class="insight-card-title">Nokia 崩潰教會芬蘭什麼：失敗作為國家戰略</div>
+        <div class="insight-card-body">當一個佔 GDP 4% 的公司在兩年內消失，整個國家沒有崩潰——而是重組了。Slush 的誕生不是偶然，是制度設計的結果。</div>
+        <div class="insight-card-tag">新創生態</div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-card-date">2026.01</div>
+        <div class="insight-card-title">小國外交的本質：當你沒有籌碼，你只剩下故事</div>
+        <div class="insight-card-body">林昶佐用重金屬音樂打開芬蘭的門，不是因為音樂有多特別——而是因為故事讓人產生好奇，好奇才是外交的真正入口。</div>
+        <div class="insight-card-tag">文化外交</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="work" id="work">
+  <div class="work-header">
+    <div class="reveal">
+      <div class="section-num">03</div>
+      <div class="section-title">WORK</div>
+      <div class="section-title-cn">報導</div>
+    </div>
+    <div class="work-filter reveal">
+      <button class="filter-btn active">全部</button>
+      <button class="filter-btn">北歐安全</button>
+      <button class="filter-btn">文化外交</button>
+      <button class="filter-btn">新創</button>
+      <button class="filter-btn">影音</button>
+    </div>
+  </div>
+  <div class="work-list reveal">
+    <a class="work-item" data-tag="北歐安全 影音" href="#">
+      <div class="work-item-date">2026.03<br>影音專題</div>
+      <div class="work-item-content">
+        <div class="work-item-title">Cold Response 26：NATO 北極軍演現場直擊——台灣記者視角</div>
+        <div class="work-item-excerpt">深入挪威北極圈，記錄北約最大規模寒帶軍事演習，及其對台海情勢的戰略意涵。</div>
+      </div>
+      <div class="work-item-tag">北歐安全</div>
+    </a>
+    <a class="work-item" data-tag="北歐安全" href="#">
+      <div class="work-item-date">2026.03</div>
+      <div class="work-item-content">
+        <div class="work-item-title">Hanalys 2026：芬蘭、瑞典外長談烏克蘭、北歐軍援與俄羅斯</div>
+        <div class="work-item-excerpt">赫爾辛基安全論壇現場，分析北歐國家在歐洲安全新格局中的角色轉變。</div>
+      </div>
+      <div class="work-item-tag">北歐安全</div>
+    </a>
+    <a class="work-item" data-tag="文化外交" href="#">
+      <div class="work-item-date">2026.02<br>獨家調查</div>
+      <div class="work-item-content">
+        <div class="work-item-title">芬蘭宣教師在台灣的歷史傷痕——一段被遺忘的連結</div>
+        <div class="work-item-excerpt">揭露芬蘭差會與台灣之間超過一世紀的歷史糾纏，及其在當代兩國關係中的迴響。</div>
+      </div>
+      <div class="work-item-tag">獨家調查</div>
+    </a>
+    <a class="work-item" data-tag="文化外交" href="#">
+      <div class="work-item-date">2026.01</div>
+      <div class="work-item-content">
+        <div class="work-item-title">金屬外交：林昶佐如何用搖滾樂打開芬蘭的門</div>
+        <div class="work-item-excerpt">台灣駐芬蘭代表以重金屬音樂為媒介，開創文化外交的全新模式——及其背後的政治邏輯。</div>
+      </div>
+      <div class="work-item-tag">文化外交</div>
+    </a>
+    <a class="work-item" data-tag="新創" href="#">
+      <div class="work-item-date">2025.12</div>
+      <div class="work-item-content">
+        <div class="work-item-title">Slush 2025：當芬蘭新創遇見台灣硬體，誰在找誰？</div>
+        <div class="work-item-excerpt">赫爾辛基年度新創盛會現場觀察，台芬合作機會的現實與想像之間的距離。</div>
+      </div>
+      <div class="work-item-tag">新創生態</div>
+    </a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="reveal">
+      <div class="section-num">04</div>
+      <h2 class="contact-headline">
+        LET'S<br>
+        <em>UNFOLD</em><br>
+        TOGETHER
+      </h2>
+      <p class="contact-body">
+        演講邀約、媒體合作、紀錄片共製、顧問諮詢——或是任何關於北歐與台灣之間的連結，都歡迎來信。
+      </p>
+    </div>
+    <div class="contact-links reveal">
+      <a class="contact-link" href="mailto:nikita.letter@gmail.com">
+        <span class="contact-link-label">Email</span>
+        <span class="contact-link-value">nikita.letter@gmail.com</span>
+      </a>
+      <a class="contact-link" href="#">
+        <span class="contact-link-label">LinkedIn</span>
+        <span class="contact-link-value">linkedin.com/in/wuchiling</span>
+      </a>
+      <a class="contact-link" href="#">
+        <span class="contact-link-label">CNA</span>
+        <span class="contact-link-value">中央社報導全集 →</span>
+      </a>
+      <a class="contact-link" href="#">
+        <span class="contact-link-label">合作</span>
+        <span class="contact-link-value">演講 · 採訪協作 · 紀錄片共製 · 顧問</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <div class="newsletter-inner reveal">
+    <div class="newsletter-left">
+      <div class="section-num" style="color:rgba(242,237,228,0.3)">05</div>
+      <h3 class="newsletter-title">NORDIC<br>DISPATCH</h3>
+      <p class="newsletter-desc">不定期發出的電子報——從赫爾辛基的採訪現場，帶你看北歐正在發生的事。不是新聞摘要，是記者視角的第一手觀察。</p>
+    </div>
+    <div class="newsletter-right">
+      <div class="newsletter-form">
+        <div class="newsletter-input-group">
+          <input type="email" class="newsletter-input" placeholder="your@email.com">
+          <button class="newsletter-btn">訂閱</button>
+        </div>
+        <p class="newsletter-note">不定期發送，隨時可取消訂閱。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">Nordic Unfold · 北歐再發現</div>
+    <div class="footer-copy">© 2026 巫祈麟 Wu Chi-Ling · Helsinki, Finland · 60°10′N</div>
+    <div class="footer-links">
+      <a href="#">LinkedIn</a>
+      <a href="#">CNA</a>
+      <a href="#">Instagram</a>
+    </div>
+  </div>
+</footer>
+
+<!-- THEME SWITCHER -->
+<div class="theme-switcher">
+  <div class="theme-label">底色</div>
+  <button class="theme-btn" data-theme="warm-white" title="Warm White" onclick="setTheme('warm-white', '#F7F4EF')"></button>
+  <button class="theme-btn active" data-theme="milk" title="Milk" onclick="setTheme('milk', '#F2EDE4')"></button>
+  <button class="theme-btn" data-theme="sage" title="Sage" onclick="setTheme('sage', '#C8D5C0')"></button>
+</div>
+
+<script>
+// Nav scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Reveal on scroll
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+
+// Theme switcher
+function setTheme(theme, color) {
+  document.documentElement.style.setProperty('--bg', color);
+  document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector(`[data-theme="${theme}"]`).classList.add('active');
+  if (theme === 'sage') {
+    document.documentElement.style.setProperty('--warm', '#B8C9AF');
+  } else if (theme === 'warm-white') {
+    document.documentElement.style.setProperty('--warm', '#EDE8DF');
+  } else {
+    document.documentElement.style.setProperty('--warm', '#E8E2D8');
+  }
+}
+
+// Work filter
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    const filter = this.textContent.trim();
+    document.querySelectorAll('.work-item').forEach(item => {
+      const tag = item.dataset.tag || '';
+      item.style.display = (filter === '全部' || tag.includes(filter)) ? 'grid' : 'none';
+    });
+  });
+});
+
+// Newsletter
+document.querySelector('.newsletter-btn').addEventListener('click', function() {
+  const input = document.querySelector('.newsletter-input');
+  const note = document.querySelector('.newsletter-note');
+  const email = input.value.trim();
+  if (!email || !email.includes('@')) {
+    note.textContent = '請輸入有效的 Email';
+    note.style.color = '#c87';
+    return;
+  }
+  window.location.href = `mailto:nikita.letter@gmail.com?subject=訂閱%20Nordic%20Dispatch&body=請將我加入%20Nordic%20Dispatch%20電子報。%0A%0A訂閱者%20Email：${encodeURIComponent(email)}`;
+  input.value = '';
+  note.textContent = '感謝！你的訂閱需求已送出。';
+  note.style.color = 'rgba(138,154,123,0.9)';
+});
+</script>
